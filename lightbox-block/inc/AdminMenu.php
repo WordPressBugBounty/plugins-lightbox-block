@@ -84,7 +84,9 @@ if(!class_exists('LBB_Lightbox_Admin_Menu')) {
                         'show' => class_exists( 'LBB_BFCM_Notice' ) ? LBB_BFCM_Notice::get_instance()->is_active() : false,
                         'nonce' => wp_create_nonce( 'lbb_bfcm_dismiss_nonce' ),
                         'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-                        'pricingUrl' => 'https://bplugins.com/products/lightbox-block/pricing?utm_source=plugin_dashboard&utm_medium=bfcm_banner&utm_campaign=bfcm2026',
+                        'pricingUrl' => LBB_Deal::url(),
+                        'endTime' => LBB_Deal::endTime() * 1000,
+                        'offText' => LBB_Deal::offText(),
                     ],
                 ] ) ); ?>'
             >

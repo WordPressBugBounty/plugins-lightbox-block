@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, btechnologies, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, lightbox, popup, slider, Gutenberg block
 Requires at least: 6.5
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 Tested up to: 7.1
 Requires PHP: 7.1
 License: GPLv2 or later
@@ -166,6 +166,10 @@ Please report security bugs found in the source code of the LightBox Block plugi
 10. Short-Code
 
 == Changelog ==
+
+= 1.3.1 - 2 December, 2026 =
+* New: Black Friday deal page under the Lightbox menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
+* Update: The Black Friday banners and the link on the Plugins page now open the deal page.
 
 = 1.3.0 - 14 Nov, 2026 =
 * New: Auto Lightbox (Lightbox → Settings → Auto Lightbox). One switch opens every WordPress Image and Gallery block image in the lightbox across the whole site, old posts included. No block to insert.

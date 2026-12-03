@@ -3,7 +3,6 @@
  * BFCM 2026 Banner & Admin Notice
  *
  * Handles the Black Friday / Cyber Monday 2026 promotion banner and notice.
- * Expiry: December 5, 2026.
  *
  * @package LightboxBlock
  */
@@ -16,11 +15,6 @@ if ( ! class_exists( 'LBB_BFCM_Notice' ) ) {
     class LBB_BFCM_Notice {
 
         private static $instance = null;
-
-        /**
-         * End date for BFCM 2026 promotion (December 5, 2026 23:59:59).
-         */
-        const EXPIRY_TIMESTAMP = 1796515199; // 2026-12-05 23:59:59 UTC
 
         public static function get_instance() {
             if ( null === self::$instance ) {
@@ -38,18 +32,12 @@ if ( ! class_exists( 'LBB_BFCM_Notice' ) ) {
          * Check if promotion is currently active and not dismissed.
          */
         public function is_active() {
-            // Expire after 5th December 2026
-            if ( time() > self::EXPIRY_TIMESTAMP ) {
+            if ( ! LBB_Deal::isActive() ) {
                 return false;
             }
 
             // Check if current user has dismissed it
             if ( get_user_meta( get_current_user_id(), 'lbb_bfcm_2026_dismissed', true ) ) {
-                return false;
-            }
-
-            // If Freemius / Pro is already active, don't show upgrade notice
-            if ( function_exists( 'lbb_fs' ) && lbb_fs()->can_use_premium_code() ) {
                 return false;
             }
 
@@ -89,8 +77,7 @@ if ( ! class_exists( 'LBB_BFCM_Notice' ) ) {
                 return;
             }
 
-            $nonce       = wp_create_nonce( 'lbb_bfcm_dismiss_nonce' );
-            $pricing_url = 'https://bplugins.com/products/lightbox-block/pricing?utm_source=all_lightboxes&utm_medium=bfcm_banner&utm_campaign=bfcm2026';
+            $nonce = wp_create_nonce( 'lbb_bfcm_dismiss_nonce' );
             ?>
             <div id="lbbBfcmBannerWrap" style="display:none;">
                 <style>
@@ -280,7 +267,11 @@ if ( ! class_exists( 'LBB_BFCM_Notice' ) ) {
 
                     <div class="lbbBfcmContent">
                         <div class="lbbBfcmHeaderRow">
-                            <h3 class="lbbBfcmTitle"><?php esc_html_e( "Lightbox Block's Biggest Black Friday Sale is Live – Up to 45% OFF!", 'lightbox-block' ); ?></h3>
+                            <h3 class="lbbBfcmTitle"><?php echo esc_html( sprintf(
+                                /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                __( "Lightbox Block's Biggest Black Friday Sale is Live – Save %s!", 'lightbox-block' ),
+                                LBB_Deal::offText()
+                            ) ); ?></h3>
                         </div>
 
                         <p class="lbbBfcmDesc"><?php esc_html_e( 'The biggest deal of the year just arrived early! This is your once-a-year opportunity to upgrade to Lightbox Block Pro at an exclusive price. Unlock powerful features, extended media types, and everything you need to take your lightbox galleries to the next level!', 'lightbox-block' ); ?></p>
@@ -295,7 +286,7 @@ if ( ! class_exists( 'LBB_BFCM_Notice' ) ) {
 
                     <div class="lbbBfcmAction">
                         <button type="button" class="lbbBfcmCloseBtn" id="lbbBfcmCloseBtn" aria-label="Dismiss banner" title="Dismiss">&times;</button>
-                        <a href="<?php echo esc_url( $pricing_url ); ?>" target="_blank" rel="noopener noreferrer" class="lbbBfcmCtaBtn">
+                        <a href="<?php echo esc_url( LBB_Deal::url() ); ?>" class="lbbBfcmCtaBtn">
                             <?php esc_html_e( 'Unlock PRO Features →', 'lightbox-block' ); ?>
                         </a>
                     </div>

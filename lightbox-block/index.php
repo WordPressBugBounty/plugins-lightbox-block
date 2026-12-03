@@ -2,7 +2,7 @@
 /**
  * Plugin Name: All In One Lightbox – show any media in beautiful popups
  * Description: Lightbox block is an excellent choice for your WordPress Lightbox Block.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv2 or later
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {exit;}
     if (defined('WP_DEBUG') && WP_DEBUG === true) {
         define('LBB_LIGHTBOX_PLUGIN_VERSION', time());
     } else {
-        define('LBB_LIGHTBOX_PLUGIN_VERSION', '1.3.0');
+        define('LBB_LIGHTBOX_PLUGIN_VERSION', '1.3.1');
     }
     
     define('LBB_LIGHTBOX_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
@@ -119,6 +119,7 @@ if (!defined('ABSPATH')) {exit;}
                 require_once plugin_dir_path(__FILE__) . '/inc/WebP.php';
                 require_once plugin_dir_path(__FILE__) . '/inc/LazyConflicts.php';
                 require_once plugin_dir_path(__FILE__) . '/inc/AutoLightbox.php';
+                require_once plugin_dir_path(__FILE__) . '/inc/Deal.php';
                 require_once plugin_dir_path(__FILE__) . '/inc/BFCMNotice.php';
             }
 
@@ -165,14 +166,16 @@ if (!defined('ABSPATH')) {exit;}
 
                 $links['dashboard'] = sprintf( '<a href="%s" style="%s" target="_blank">%s</a>', $dashboardLink, 'color:#4527a4;font-weight:bold', __( 'Dashboard!', 'lightbox-block' ) );
 
-                // Black Friday action link (active until December 5, 2026)
-                if ( time() <= 1796515199 && ( ! function_exists( 'lbb_fs' ) || ! lbb_fs()->can_use_premium_code() ) ) {
-                    $bfcmUrl = 'https://bplugins.com/products/lightbox-block/pricing?utm_source=plugins_page&utm_medium=bfcm_action_link&utm_campaign=bfcm2026';
-                    $links['bfcm'] = sprintf(
-                        '<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-                        esc_url( $bfcmUrl ),
-                        'color:#d63638;font-weight:bold;',
-                        __( 'Black Friday: Save 45%!', 'lightbox-block' )
+                if ( LBB_Deal::isActive() ) {
+                    $links['bfcm-deal'] = sprintf(
+                        '<a href="%s" style="%s">%s</a>',
+                        esc_url( LBB_Deal::url() ),
+                        esc_attr( 'color: #dc2626; font-weight: 700;' ),
+                        esc_html( sprintf(
+                            /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                            __( 'Get Pro Now and Save %s in this BFCM!', 'lightbox-block' ),
+                            LBB_Deal::offText()
+                        ) )
                     );
                 }
             }
