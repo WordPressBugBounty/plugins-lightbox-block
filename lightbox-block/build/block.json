@@ -1,6 +1,7 @@
 {
   "apiVersion": 3,
   "name": "lbb/lightbox",
+  "version": "1.4.0",
   "title": "Lightbox Block",
   "description": "Lightbox block is an excellent choice for your WordPress Lightbox Block.",
   "category": "widgets",
@@ -188,6 +189,10 @@
       }
     },
     "lazyLoad": {
+      "type": "object",
+      "default": {}
+    },
+    "protection": {
       "type": "object",
       "default": {}
     },
@@ -384,29 +389,25 @@
   },
   "editorScript": [
     "file:./index.js",
-    "fancyapps-carousel",
-    "fancyapps-thum",
     "wp-api",
     "wp-util",
-    "lbb-plyr-script"
+    "bpllb-plyr-script"
   ],
   "editorStyle": [
     "file:./index.css",
-    "fontAwesome",
-    "fancyapps-carousel",
-    "fancyapps-thum",
-    "lbb-plyr-style",
+    "bpllb-font-awesome",
+    "bpllb-plyr-style",
     "wp-edit-blocks"
   ],
   "style": [
     "file:./view.css",
-    "fontAwesome",
-    "lbb-plyr-style"
+    "bpllb-font-awesome",
+    "bpllb-plyr-style"
   ],
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
     "wp-util",
-    "lbb-plyr-script"
+    "bpllb-plyr-script"
   ]
 }

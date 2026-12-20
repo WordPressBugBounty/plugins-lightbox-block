@@ -1,14 +1,14 @@
 <?php
 if (!defined('ABSPATH')) {exit;}
 
-class LBB_Lightbox_Custom_Post{
+class BPLLB_Custom_Post{
 	public $post_type = 'lbb';
 
 	public function __construct(){
 		add_action( 'init', [$this, 'onInit'], 20 );
 		add_shortcode( 'lbb-lightbox-block', [$this, 'onAddShortcode'], 20 );
-		add_filter( 'manage_lbb_posts_columns', [$this, 'manageLPBPostsColumns'], 10 );
-		add_action( 'manage_lbb_posts_custom_column', [$this, 'manageBSBPostsCustomColumns'], 10, 2 );
+		add_filter( 'manage_lbb_posts_columns', [$this, 'manageLightboxColumns'], 10 );
+		add_action( 'manage_lbb_posts_custom_column', [$this, 'manageLightboxCustomColumns'], 10, 2 );
 		add_action( 'use_block_editor_for_post', [$this, 'useBlockEditorForPost'], 999, 2 );
 	}
 
@@ -31,22 +31,20 @@ class LBB_Lightbox_Custom_Post{
 				'item_updated'	=> __('Update Lightbox', 'lightbox-block'),
 				'item_trashed'  => __('Lightbox trashed', 'lightbox-block'),
 				'search_items'	=> __( 'Search', 'lightbox-block'),
-				'not_found'		=> __( 'Sorry, we couldn\'t find the that you are looking for.', 'lightbox-block' )
+				'not_found'		=> __( 'Sorry, we couldn\'t find the lightbox you are looking for.', 'lightbox-block' )
 			],
 			'public'				=> false,
 			'show_ui'				=> true, 		
 			'show_in_rest'			=> true,							
 			'publicly_queryable'	=> false,
 			'exclude_from_search'	=> true,
-			'menu_position'			=> 14,
-			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ),		
+			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- SVG menu icon as a data URI.		
 			'has_archive'			=> false,
 			'hierarchical'			=> false,
 			'capability_type'		=> 'page',
 			'rewrite'				=> [ 'slug' => 'lbb' ],
 			'supports'				=> [ 'title', 'editor' ],
 			'template'				=> [ ['lbb/lightbox'] ],
-			'template_lock'			=> 'all',
 		]); // Register Post Type
 	}
 
@@ -64,6 +62,9 @@ class LBB_Lightbox_Custom_Post{
         if ( !$post ) {
             return '';
         }
+        if ( $this->post_type !== $post->post_type ) {
+            return '';
+        }
         if ( post_password_required( $post ) ) {
             return get_the_password_form( $post );
         }
@@ -71,7 +72,7 @@ class LBB_Lightbox_Custom_Post{
             case 'publish':
                 return $this->displayContent( $post );
             case 'private':
-                if (current_user_can('read_private_posts')) {
+                if ( current_user_can( 'read_post', $post_id ) ) {
                     return $this->displayContent( $post );
                 }
                 return '';
@@ -88,27 +89,56 @@ class LBB_Lightbox_Custom_Post{
     }
 	
     public function displayContent( $post ){
-        $blocks = parse_blocks( $post->post_content );
-        if ( empty( $blocks ) ) {
+        // A lightbox post may hold a Shortcode block that points back at itself (or at a post that
+        // points back), which would render forever. A post already being rendered shows nothing.
+        static $rendering = [];
+
+        if ( isset( $rendering[ $post->ID ] ) ) {
             return '';
         }
-        return render_block( $blocks[0] );
+        $rendering[ $post->ID ] = true;
+
+        $blocks = parse_blocks( $post->post_content );
+
+        $output = '';
+
+        foreach ( $blocks as $block ) {
+            // The shortcode shows the lightbox post as it looks in the editor: the lightbox plus any
+            // blocks placed around it. parse_blocks() also returns the whitespace between blocks
+            // as entries with no blockName; those are skipped.
+            if ( empty( $block['blockName'] ) ) {
+                continue;
+            }
+
+            $output .= render_block( $block );
+        }
+
+        // WordPress does not run shortcodes found in another shortcode's output, so a Shortcode
+        // block in the lightbox post would print as plain text. Run them here, as the_content does.
+        $output = do_shortcode( $output );
+
+        unset( $rendering[ $post->ID ] );
+
+        return $output;
     }
 
-	function manageLPBPostsColumns( $defaults ) {
+	function manageLightboxColumns( $defaults ) {
 		unset( $defaults['date'] );
-		$defaults['shortcode'] = 'ShortCode';
-		$defaults['date'] = 'Date';
+		$defaults['shortcode'] = __( 'Shortcode', 'lightbox-block' );
+		$defaults['date'] = __( 'Date', 'lightbox-block' );
 		return $defaults;
 	}
 
-	function manageBSBPostsCustomColumns( $column_name, $post_ID ) {
-		if ( $column_name == 'shortcode' ) {
-			$safe_id = intval( $post_ID );
-			echo "<div class='bsbFrontShortcode' id='bsbFrontShortcode-" . esc_attr( $safe_id ) . "'>
-				<input value='[lbb-lightbox-block id=" . esc_attr( $safe_id ) . "]' onclick='bsbHandleShortcode( " . esc_attr( $safe_id ) . " )'>
-				<span class='tooltip'>Copy To Clipboard</span>
-			</div>"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- All dynamic values are escaped with esc_attr() and intval().
+	// Shortcode to copy: assets/js/shortcode.js copies it on click
+	function manageLightboxCustomColumns( $column_name, $post_ID ) {
+		if ( 'shortcode' === $column_name ) {
+			printf(
+				'<div class="lightboxBlockShortcode" data-copied="%3$s"><input readonly value="%1$s" aria-label="%4$s"><span class="tooltip">%2$s</span></div>',
+				esc_attr( '[lbb-lightbox-block id=' . absint( $post_ID ) . ']' ),
+				esc_html__( 'Copy To Clipboard', 'lightbox-block' ),
+				esc_attr__( 'Copied Successfully!', 'lightbox-block' ),
+				esc_attr__( 'Shortcode, click to copy', 'lightbox-block' )
+			);
 		}
 	}
 
@@ -119,4 +149,4 @@ class LBB_Lightbox_Custom_Post{
 		return $use;
 	}
 }
-new LBB_Lightbox_Custom_Post();
+new BPLLB_Custom_Post();

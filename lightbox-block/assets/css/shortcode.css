@@ -1,10 +1,10 @@
-.bsbFrontShortcode {
+.lightboxBlockShortcode {
     position: relative;
     display: inline-block;
     margin: 0 auto;
 }
 
-.bsbFrontShortcode input {
+.lightboxBlockShortcode input {
     cursor: pointer;
     text-align: center;
     border: none;
@@ -19,7 +19,7 @@
     display: inline-block;
 }
 
-.bsbFrontShortcode .tooltip {
+.lightboxBlockShortcode .tooltip {
     visibility: hidden;
     width: 140px;
     background-color: #555;
@@ -36,7 +36,7 @@
     transition: opacity 0.3s;
 }
 
-.bsbFrontShortcode .tooltip::after {
+.lightboxBlockShortcode .tooltip::after {
     content: "";
     position: absolute;
     top: 100%;
@@ -47,7 +47,7 @@
     border-color: #555 transparent transparent transparent;
 }
 
-.bsbFrontShortcode:hover .tooltip {
+.lightboxBlockShortcode:hover .tooltip {
     visibility: visible;
     opacity: 1;
 }

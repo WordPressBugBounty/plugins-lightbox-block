@@ -6,13 +6,14 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * Opens core Image and Gallery block images in our lightbox site-wide, old posts included, without inserting our block.
  * Images added with the Classic editor (Classic block, classic posts, inline in a paragraph) count as Image blocks.
  */
-if ( ! class_exists( 'LBBAutoLightbox' ) ) {
-    class LBBAutoLightbox {
+if ( ! class_exists( 'BPLLB_Auto_Lightbox' ) ) {
+    class BPLLB_Auto_Lightbox {
 
         const OPTION  = 'lbb_auto_lightbox';
-        const HANDLE  = 'lbb-auto-lightbox';
-        const KEY     = '__lbbAuto';          // per-block decision, set in render_block_data and read when the block renders
+        const HANDLE  = 'bpllb-auto-lightbox';
+        const KEY     = '__bpllbAuto';          // per-block decision, set in render_block_data and read when the block renders
         const PENDING = 'lbb-auto-pending';   // gallery images wait for the gallery to give them one group
+        const ATTR    = 'data-lbb-auto';      // the image's group; src/auto-lightbox.js opens it
         const IMAGE_EXT = '/\.(jpe?g|png|gif|webp|avif|bmp|svg)$/i';
 
         // > 0 while our own block renders its "content" items (src/render.php), so their images are left alone
@@ -53,7 +54,7 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
 
         // Saved through /wp/v2/settings from the dashboard page (manage_options)
         public function register() {
-            register_setting( 'lbb_settings', self::OPTION, [
+            register_setting( 'bpllb_settings', self::OPTION, [
                 'type'              => 'object',
                 'default'           => self::defaults(),
                 'sanitize_callback' => [ __CLASS__, 'sanitize' ],
@@ -162,8 +163,8 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
 
             $p = new WP_HTML_Tag_Processor( $html );
             while ( $p->next_tag() ) {
-                if ( self::PENDING === $p->get_attribute( 'data-fancybox' ) ) {
-                    $p->set_attribute( 'data-fancybox', $group );
+                if ( self::PENDING === $p->get_attribute( self::ATTR ) ) {
+                    $p->set_attribute( self::ATTR, $group );
                 }
             }
 
@@ -171,7 +172,7 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
         }
 
         /**
-         * Adds data-fancybox to what opens the image:
+         * Adds data-lbb-auto (the image's group) to what opens the image:
          * - <a> linking to an image file → the link (lightbox shows its href)
          * - <img> with no link → the image, full-size URL in data-lbb-src (not data-src, which lazy-load plugins use)
          * Images inside any other link (attachment page, custom URL) keep their link.
@@ -194,14 +195,14 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
                         continue;
                     }
                     $link = self::isImageUrl( $p->get_attribute( 'href' ) ) && ! ( $classic && self::hasNoLightbox( $p ) );
-                    if ( $link && null === $p->get_attribute( 'data-fancybox' ) ) {
-                        $p->set_attribute( 'data-fancybox', $next() );
+                    if ( $link && ! self::claimed( $p ) ) {
+                        $p->set_attribute( self::ATTR, $next() );
                         $found = true;
                     }
                     continue;
                 }
 
-                if ( 'IMG' !== $tag || null !== $link || null !== $p->get_attribute( 'data-fancybox' ) ) {
+                if ( 'IMG' !== $tag || null !== $link || self::claimed( $p ) ) {
                     continue;
                 }
                 if ( $classic && ( ! preg_match( '/\bwp-image-\d+\b/', (string) $p->get_attribute( 'class' ) ) || self::hasNoLightbox( $p ) ) ) {
@@ -209,7 +210,7 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
                 }
                 $src = self::fullUrl( $p );
                 if ( $src ) {
-                    $p->set_attribute( 'data-fancybox', $next() );
+                    $p->set_attribute( self::ATTR, $next() );
                     $p->set_attribute( 'data-lbb-src', $src );
                     $found = true;
                 }
@@ -217,9 +218,17 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
 
             if ( $found ) {
                 self::enqueue();
+                if ( class_exists( 'BPLLB_Image_Protection' ) ) {
+                    BPLLB_Image_Protection::forAutoLightbox();
+                }
             }
 
             return $p->get_updated_html();
+        }
+
+        // Already ours, or another lightbox's (a theme's Fancybox): left as it is
+        private static function claimed( $p ) {
+            return null !== $p->get_attribute( self::ATTR ) || null !== $p->get_attribute( 'data-fancybox' );
         }
 
         // Full-size URL of an <img>: legacy gallery data-full-url, then the attachment (wp-image-{id}), then its own src
@@ -266,6 +275,32 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
             return in_array( 'no-lightbox', preg_split( '/\s+/', $class ), true );
         }
 
+        // Peekbox's words, in the site's language. {current}, {total} and {n} are filled in by Peekbox.
+        private static function labels() {
+            return [
+                'dialog'       => __( 'Gallery', 'lightbox-block' ),
+                'hint'         => __( 'Use the arrow keys to move between items. Press Escape to close.', 'lightbox-block' ),
+                /* translators: keep {current} and {total}; they become the item number and the item count. */
+                'position'     => __( 'Item {current} of {total}', 'lightbox-block' ),
+                /* translators: keep {current} and {total}; they become the item number and the item count. */
+                'counter'      => __( '{current} / {total}', 'lightbox-block' ),
+                'close'        => __( 'Close', 'lightbox-block' ),
+                'prev'         => __( 'Previous', 'lightbox-block' ),
+                'next'         => __( 'Next', 'lightbox-block' ),
+                'zoomIn'       => __( 'Zoom in', 'lightbox-block' ),
+                'zoomOut'      => __( 'Zoom out', 'lightbox-block' ),
+                'fullscreen'   => __( 'Full screen', 'lightbox-block' ),
+                'exitFullscreen' => __( 'Exit full screen', 'lightbox-block' ),
+                'play'         => __( 'Play slideshow', 'lightbox-block' ),
+                'pause'        => __( 'Pause slideshow', 'lightbox-block' ),
+                'thumbnails'   => __( 'Thumbnails', 'lightbox-block' ),
+                /* translators: keep {n}; it becomes the item number. */
+                'goTo'         => __( 'Show item {n}', 'lightbox-block' ),
+                'loading'      => __( 'Loading', 'lightbox-block' ),
+                'imageError'   => __( 'This image could not be loaded.', 'lightbox-block' ),
+            ];
+        }
+
         // Loaded only on pages that have a tagged image
         private static function enqueue() {
             if ( wp_script_is( self::HANDLE, 'enqueued' ) ) {
@@ -279,16 +314,17 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
             $url = plugin_dir_url( __DIR__ ) . 'build/';
 
             wp_enqueue_script( self::HANDLE, $url . 'auto-lightbox.js', $asset['dependencies'], $asset['version'], [ 'in_footer' => true, 'strategy' => 'defer' ] );
-            // Screen-reader labels for images made keyboard-openable
-            wp_add_inline_script( self::HANDLE, 'window.lbbAutoLightboxL10n = ' . wp_json_encode( [
+            // Screen-reader labels for images made keyboard-openable, and the lightbox's own words
+            wp_add_inline_script( self::HANDLE, 'window.bpllbAutoLightboxL10n = ' . wp_json_encode( [
                 'open'      => __( 'Open image in lightbox', 'lightbox-block' ),
                 /* translators: %s: image alt text */
                 'openNamed' => __( '%s, open in lightbox', 'lightbox-block' ),
+                'labels'    => self::labels(),
             ] ) . ';', 'before' );
             if ( file_exists( $dir . 'auto-lightbox.css' ) ) {
                 wp_enqueue_style( self::HANDLE, $url . 'auto-lightbox.css', [], $asset['version'] );
             }
         }
     }
-    new LBBAutoLightbox();
+    new BPLLB_Auto_Lightbox();
 }

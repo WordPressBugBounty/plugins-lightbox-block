@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: All In One Lightbox – show any media in beautiful popups 1.3.1\n"
+"Project-Id-Version: All In One Lightbox – show any media in beautiful popups 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lightbox-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T05:39:14+00:00\n"
+"POT-Creation-Date: 2026-12-20T06:10:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lightbox-block\n"
@@ -17,6 +17,11 @@ msgstr ""
 #. Plugin Name of the plugin
 #: index.php
 msgid "All In One Lightbox – show any media in beautiful popups"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: index.php
+msgid "https://bplugins.com/products/lightbox-block/"
 msgstr ""
 
 #. Description of the plugin
@@ -31,830 +36,2130 @@ msgstr ""
 
 #. Author URI of the plugin
 #: index.php
-msgid "http://bplugins.com"
+msgid "https://bplugins.com"
 msgstr ""
 
-#: inc/AdminMenu.php:23
-#: lightbox-block/inc/AdminMenu.php:23
+#: inc/AdminMenu.php:27
+msgid "Permission denied."
+msgstr ""
+
+#: inc/AdminMenu.php:39
+msgid "All plugin data will be deleted when uninstalled."
+msgstr ""
+
+#: inc/AdminMenu.php:40
+msgid "Plugin data will be preserved when uninstalled."
+msgstr ""
+
+#: inc/AdminMenu.php:54
 msgid "Lightbox Gallery"
 msgstr ""
 
-#: inc/AdminMenu.php:34
-#: inc/AdminMenu.php:35
-#: lightbox-block/inc/AdminMenu.php:34
-#: lightbox-block/inc/AdminMenu.php:35
+#: inc/AdminMenu.php:65
+#: inc/AdminMenu.php:66
 #: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
 msgid "Settings"
 msgstr ""
 
-#: inc/AdminMenu.php:43
-#: inc/AdminMenu.php:44
-#: lightbox-block/inc/AdminMenu.php:43
-#: lightbox-block/inc/AdminMenu.php:44
+#: inc/AdminMenu.php:74
+#: inc/AdminMenu.php:75
 msgid "Demo & Help"
 msgstr ""
 
+#: inc/AutoLightbox.php:281
+#: build/index.js:2
+#: build/view.js:2
+msgid "Gallery"
+msgstr ""
+
+#: inc/AutoLightbox.php:282
+#: build/index.js:2
+#: build/view.js:2
+msgid "Use the arrow keys to move between items. Press Escape to close."
+msgstr ""
+
+#. translators: keep {current} and {total}; they become the item number and the item count.
 #: inc/AutoLightbox.php:284
-#: lightbox-block/inc/AutoLightbox.php:284
+#: build/index.js:2
+#: build/view.js:2
+msgid "Item {current} of {total}"
+msgstr ""
+
+#. translators: keep {current} and {total}; they become the item number and the item count.
+#: inc/AutoLightbox.php:286
+#: build/index.js:2
+#: build/view.js:2
+msgid "{current} / {total}"
+msgstr ""
+
+#: inc/AutoLightbox.php:287
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+#: build/view.js:2
+msgid "Close"
+msgstr ""
+
+#: inc/AutoLightbox.php:288
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+#: build/view.js:2
+msgid "Previous"
+msgstr ""
+
+#: inc/AutoLightbox.php:289
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+#: build/view.js:2
+msgid "Next"
+msgstr ""
+
+#: inc/AutoLightbox.php:290
+#: build/index.js:2
+#: build/view.js:2
+msgid "Zoom in"
+msgstr ""
+
+#: inc/AutoLightbox.php:291
+#: build/index.js:2
+#: build/view.js:2
+msgid "Zoom out"
+msgstr ""
+
+#: inc/AutoLightbox.php:292
+#: build/index.js:2
+#: build/view.js:2
+msgid "Full screen"
+msgstr ""
+
+#: inc/AutoLightbox.php:293
+#: build/index.js:2
+#: build/view.js:2
+msgid "Exit full screen"
+msgstr ""
+
+#: inc/AutoLightbox.php:294
+#: build/index.js:2
+#: build/view.js:2
+msgid "Play slideshow"
+msgstr ""
+
+#: inc/AutoLightbox.php:295
+#: build/index.js:2
+#: build/view.js:2
+msgid "Pause slideshow"
+msgstr ""
+
+#: inc/AutoLightbox.php:296
+#: build/index.js:2
+#: build/view.js:2
+msgid "Thumbnails"
+msgstr ""
+
+#. translators: keep {n}; it becomes the item number.
+#: inc/AutoLightbox.php:298
+#: build/index.js:2
+#: build/view.js:2
+msgid "Show item {n}"
+msgstr ""
+
+#: inc/AutoLightbox.php:299
+#: build/index.js:2
+#: build/view.js:2
+msgid "Loading"
+msgstr ""
+
+#: inc/AutoLightbox.php:300
+#: build/index.js:2
+#: build/view.js:2
+msgid "This image could not be loaded."
+msgstr ""
+
+#: inc/AutoLightbox.php:319
 msgid "Open image in lightbox"
 msgstr ""
 
 #. translators: %s: image alt text
-#: inc/AutoLightbox.php:286
-#: lightbox-block/inc/AutoLightbox.php:286
+#: inc/AutoLightbox.php:321
 #, php-format
 msgid "%s, open in lightbox"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: inc/BFCMNotice.php:272
-#, php-format
-msgid "Lightbox Block's Biggest Black Friday Sale is Live – Save %s!"
-msgstr ""
-
-#: inc/BFCMNotice.php:277
-#: lightbox-block/inc/BFCMNotice.php:286
-msgid "The biggest deal of the year just arrived early! This is your once-a-year opportunity to upgrade to Lightbox Block Pro at an exclusive price. Unlock powerful features, extended media types, and everything you need to take your lightbox galleries to the next level!"
-msgstr ""
-
-#: inc/BFCMNotice.php:280
-#: lightbox-block/inc/BFCMNotice.php:289
-msgid "PDF & Video Popups"
-msgstr ""
-
-#: inc/BFCMNotice.php:281
-#: lightbox-block/inc/BFCMNotice.php:290
-msgid "Custom Overlays"
-msgstr ""
-
-#: inc/BFCMNotice.php:282
-#: lightbox-block/inc/BFCMNotice.php:291
-msgid "Advanced Slide Effects"
-msgstr ""
-
-#: inc/BFCMNotice.php:283
-#: lightbox-block/inc/BFCMNotice.php:292
-msgid "4+ Audio Players"
-msgstr ""
-
-#: inc/BFCMNotice.php:290
-#: lightbox-block/inc/BFCMNotice.php:299
-msgid "Unlock PRO Features →"
 msgstr ""
 
 #: inc/custom-shortcode.php:21
 #: inc/custom-shortcode.php:22
 #: inc/custom-shortcode.php:23
-#: lightbox-block/inc/custom-shortcode.php:21
-#: lightbox-block/inc/custom-shortcode.php:22
-#: lightbox-block/inc/custom-shortcode.php:23
+#: build/index.js:2
 msgid "Lightbox"
 msgstr ""
 
 #: inc/custom-shortcode.php:24
-#: lightbox-block/inc/custom-shortcode.php:24
 msgid "All Lightboxes"
 msgstr ""
 
 #: inc/custom-shortcode.php:25
-#: lightbox-block/inc/custom-shortcode.php:25
 msgid "Add New"
 msgstr ""
 
 #: inc/custom-shortcode.php:26
-#: lightbox-block/inc/custom-shortcode.php:26
 msgid " &#8627; Add New Lightbox"
 msgstr ""
 
 #: inc/custom-shortcode.php:27
-#: lightbox-block/inc/custom-shortcode.php:27
 msgid "Edit"
 msgstr ""
 
 #: inc/custom-shortcode.php:28
-#: lightbox-block/inc/custom-shortcode.php:28
+#: build/index.js:2
 msgid "New"
 msgstr ""
 
 #: inc/custom-shortcode.php:29
-#: lightbox-block/inc/custom-shortcode.php:29
 msgid "View"
 msgstr ""
 
 #: inc/custom-shortcode.php:30
-#: lightbox-block/inc/custom-shortcode.php:30
 msgid "Publish Lightbox"
 msgstr ""
 
 #: inc/custom-shortcode.php:31
-#: lightbox-block/inc/custom-shortcode.php:31
 msgid "Update Lightbox"
 msgstr ""
 
 #: inc/custom-shortcode.php:32
-#: lightbox-block/inc/custom-shortcode.php:32
 msgid "Lightbox trashed"
 msgstr ""
 
 #: inc/custom-shortcode.php:33
-#: lightbox-block/inc/custom-shortcode.php:33
 msgid "Search"
 msgstr ""
 
 #: inc/custom-shortcode.php:34
-#: lightbox-block/inc/custom-shortcode.php:34
-msgid "Sorry, we couldn't find the that you are looking for."
+msgid "Sorry, we couldn't find the lightbox you are looking for."
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
-#: inc/Deal.php:43
-#, php-format
-msgid "up to %d%%"
+#: inc/custom-shortcode.php:127
+msgid "Shortcode"
 msgstr ""
 
-#. translators: %d: Discount percentage.
-#: inc/Deal.php:45
-#, php-format
-msgid "%d%%"
+#: inc/custom-shortcode.php:128
+msgid "Date"
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
-#: inc/Deal.php:61
-#, php-format
-msgid "UP TO %d%%"
+#: inc/custom-shortcode.php:138
+msgid "Copy To Clipboard"
 msgstr ""
 
-#. translators: %d: Discount percentage.
-#: inc/Deal.php:63
-#, php-format
-msgid "%d%% OFF"
+#: inc/custom-shortcode.php:139
+msgid "Copied Successfully!"
 msgstr ""
 
-#: inc/Deal.php:67
-msgid "Black Friday Deal"
+#: inc/custom-shortcode.php:140
+msgid "Shortcode, click to copy"
 msgstr ""
 
-#: inc/Deal.php:68
-msgid "Black Friday"
+#: index.php:119
+msgid "Dashboard"
 msgstr ""
 
-#: inc/WebP.php:99
-#: lightbox-block/inc/WebP.php:99
-msgid "This server cannot create WebP images."
-msgstr ""
-
-#: index.php:167
-#: lightbox-block/index.php:166
-msgid "Dashboard!"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: index.php:176
-#, php-format
-msgid "Get Pro Now and Save %s in this BFCM!"
-msgstr ""
-
-#: lightbox-block/inc/BFCMNotice.php:283
-msgid "Lightbox Block's Biggest Black Friday Sale is Live – Up to 45% OFF!"
-msgstr ""
-
-#: lightbox-block/index.php:175
-msgid "Black Friday: Save 45%!"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "One place for every gallery"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Set lazy load once — every Lightbox block on your site follows it."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "10 loading icons + your own"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Material, iOS lines, ripple, grid… or upload a GIF / SVG loader."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Icon size & color"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Match the loader to your brand."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Blur placeholder (LQIP)"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "A tiny blurred preview fades into the sharp image."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "One-click WebP conversion"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Convert every gallery image at once, with your own quality setting."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Live preview"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "See effect, loader, placeholder and crop before saving."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Per-gallery override"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Any gallery can still use its own settings or reset to the site defaults."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Lazy Load"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Load Distance"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Load Delay"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Responsive srcset"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Thumbnail Size"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Loaded Effect"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Loading Icon"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Color Placeholder"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Crop Position"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "WebP Images"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Lazy-load Plugin Conflict Notice"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Lazy Load is free in the Lightbox block."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Set it for each gallery in the Gutenberg editor: Lightbox block → General → Lazy Load."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Watch tutorial"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Try it in a new page"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Pro Feature"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Global Lazy Load Settings"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "In Lightbox Block Pro you control lazy load for all your galleries from this page — loader style, placeholder, crop and more, set once for the whole site."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Compare Free vs Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Already in your free version — per gallery"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Open any Lightbox block → General → Lazy Load."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Loading, WebP, loaders"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Auto Lightbox"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Image & Gallery blocks, site-wide"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Pagination"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Load More & page numbers"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Settings sections"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Load More button"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Show the first items, the rest on a click."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Infinite Scroll"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "The next items load as visitors reach the bottom."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Numbered Pages"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "1 2 3 … page links for very big galleries."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Items per page"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Set how many items each gallery shows at a time."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "\"Showing X of Y\" counter"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "With your own wording, e.g. \"Showing 12 of 48 photos\"."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Site-wide button style"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Filled or outline, your color and corner radius on every gallery."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Gallery Pagination"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Big galleries stay fast and tidy: show a few items first, then the rest with a Load More button, infinite scroll or page numbers. The lightbox still browses every item."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Linked to a page"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Images linked to another page or URL keep their link."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "\"no-lightbox\" class"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Add it in Block → Advanced → Additional CSS class."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Lightbox blocks"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Images inside our own block use that block's lightbox."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Open preview lightbox"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "No lightbox"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Image block"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Gallery block"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Preview lightbox"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Close"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Previous"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Next"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Site-wide"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Open every Image and Gallery block image in a lightbox, old posts included. No block to insert."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Active"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Off"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Works with the blocks you already use"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Nothing to change in your posts. WordPress's own \"Expand on click\" is turned off for these images, so only one lightbox opens. Scripts load only on pages that have such an image."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Posts & Pages"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Images inside your posts and pages."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Post Images"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "On: single images in posts and pages open in the lightbox, also images added with the Classic editor."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Post Galleries"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "On: each gallery in a post or page opens as one set, with Next / Previous and thumbnails."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Post Featured Image"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "On: the featured image at the top of a post or page opens in the lightbox. In blog lists it still links to the post."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Shortcode & Widgets"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Older Classic editor galleries and your sidebar or footer."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Gallery Shortcode [gallery]"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "On: galleries made with the [gallery] shortcode (Classic editor → Add Media → Create Gallery) open as one set."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Widget Images"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "On: images in sidebar and footer widgets (Image, Text and Gallery widgets) open in the lightbox."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "WooCommerce"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Images on your product pages."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "WooCommerce is not active. These options work once it is."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Product Description Images"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "On: images and galleries in the product description (Description tab) open in the lightbox."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Product Gallery"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "On: the main product images at the top of the product page open in this lightbox instead of WooCommerce's own."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Skipped Automatically"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "These images are left as they are."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Live Preview"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Click an image to try it."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Saving…"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Settings saved"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Could not save. Please try again."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "You have unsaved changes"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "All changes saved"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Reset to defaults"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#: lightbox-block/build/admin-dashboard.js:2
-msgid "Save Changes"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock PDF and iframe popups, the slider gallery layout, autoplay slideshows and zoom and rotate tools."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "PDF, iframe and HTML popups"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Show a PDF, a web page or your own HTML in the lightbox"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Slider gallery layout"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Show a gallery as a slider, with thumbnails"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Autoplay slideshows"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Start on open with your own timing, and slide with the mouse wheel"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Slide and Crossfade effects"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Smoother moves from one item to the next"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Zoom, rotate, flip and download"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Tools in the popup top bar, plus share buttons"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Three more audio players"
-msgstr ""
-
 #: build/admin-dashboard.js:2
-msgid "Styled players for music and podcasts"
+msgid "Plugin active"
 msgstr ""
 
 #: build/admin-dashboard.js:2
 #, js-format
-msgid "Sale ends %s. Prices are in USD."
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Watch the quick start video (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+msgid "Read Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "View Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Free Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Request a Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Failed to save setting."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "All plugin posts and custom post types"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Plugin settings and options"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Layout configuration and meta data"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Taxonomy terms and associations"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "All tracking and analytics data"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Manage plugin preferences"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Data deletion is enabled"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Your data is protected"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "All plugin data will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Danger Zone"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "What will be permanently deleted:"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Toggle data deletion on uninstall"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Deletion is ON"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Deletion is OFF"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Data will be removed on uninstall"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Data will be preserved on uninstall"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Saving…"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Dismiss"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Enable data deletion on uninstall?"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Type <code>DELETE</code> to confirm"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Cancel"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Enable deletion"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:2
+msgid "Live Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Browse ready-made demos. Each one opens on the demo site in a new tab."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Clear search"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "All"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "No demos found"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open demo"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "Absolutely. Every plan is backed by a %d days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "%d days money back"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "On every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Priority support"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Secure checkout"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Pricing"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Single Site"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "%d Sites"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Most Popular"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Use on every site you build."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Included"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Not included"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Compare"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "See what Pro adds. <strong>%d</strong> feature is only in Pro."
+msgid_plural "See what Pro adds. <strong>%d</strong> features are only in Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:2
+msgid "Free"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "forever"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "You Already Have It"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "one-time"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Get Pro →"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Filter features…"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Pro only"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "No features match your search."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Ready to go Pro?"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "Pro adds every feature above, future updates and priority support, backed by a %d days money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Auto Lightbox"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Image & Gallery blocks, site-wide"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+msgid "Protection"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Right-click & drag guard"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+msgid "Lazy Load"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Loading, WebP, loaders"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Uninstall"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Delete plugin data"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Settings sections"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Linked to a page"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Images linked to another page or URL keep their link."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "\"no-lightbox\" class"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Add it in Block → Advanced → Additional CSS class."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Lightbox blocks"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Images inside our own block use that block's lightbox."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open preview lightbox"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "No lightbox"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Image block"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Gallery block"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Preview lightbox"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Site-wide"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open every Image and Gallery block image in a lightbox, old posts included. No block to insert."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Active"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Off"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Works with the blocks you already use"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Nothing to change in your posts. WordPress's own \"Expand on click\" is turned off for these images, so only one lightbox opens. Scripts load only on pages that have such an image."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Posts & Pages"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Images inside your posts and pages."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Post Images"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "On: single images in posts and pages open in the lightbox, also images added with the Classic editor."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Post Galleries"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "On: each gallery in a post or page opens as one set, with Next / Previous and thumbnails."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "WooCommerce"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Images on your product pages."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "WooCommerce is not active. These options work once it is."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Product Description Images"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "On: images and galleries in the product description (Description tab) open in the lightbox."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Featured images, [gallery] shortcode galleries, widget images and the WooCommerce product gallery are handled by Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Learn more"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Skipped Automatically"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "These images are left as they are."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Live Preview"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Click an image to try it."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Settings saved"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Could not save. Please try again."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "You have unsaved changes"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "All changes saved"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Reset to defaults"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Save Changes"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+msgid "Disable Right-Click & Long-Press"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "No \"Save image\" menu on gallery images, the lightbox image, videos and audio: not with a right-click on computers, not with a long-press on phones and tablets."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Lightbox Block galleries"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Thumbnails and every media type."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "The lightbox itself"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "The full-size image, the one most worth taking."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Auto Lightbox images"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Image and Gallery block images it opens."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Screenshots"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Browser developer tools and page source"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Images outside Lightbox Block"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Sample photo"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Right-click blocked"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Drag blocked"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Protected"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Not protected"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Right-click or drag the image to try it."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Right-click the image: the browser offers to save it."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Image Protection"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Stop visitors from saving your gallery and lightbox images with a right-click, a drag or a long-press."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Every gallery, or just some"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "These settings apply to all galleries and Auto Lightbox images. To change one gallery, use Lightbox block → General → Protection. Protection is a deterrent: it stops casual copying, but a screenshot or the browser's developer tools can still get an image."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Choose what visitors can't do with your images."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Where It Works"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Scripts load only on pages that have one of these."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Not stopped:"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Uses the settings above, saved or not."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Site-wide Lazy Load settings for every gallery, with a live preview"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Ten loading icons or your own GIF / SVG loader, with icon size and color"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Blur placeholder (LQIP)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Convert every gallery image to WebP at once, with your own quality setting"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Load More, Infinite Scroll and numbered pages for big galleries"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Load Distance"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Load Delay"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Responsive srcset"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+msgid "Thumbnail Size"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+msgid "Loaded Effect"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+msgid "Loading Icon"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Color Placeholder"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+msgid "Crop Position"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "WebP Images"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Lazy-load Plugin Conflict Notice"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Lazy Load is free in the Lightbox block."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Set it for each gallery in the Gutenberg editor: Lightbox block → General → Lazy Load."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:2
+msgid "Watch tutorial"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Try it in a new page"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Already in your free version — per gallery"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open any Lightbox block → General → Lazy Load."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "In Lightbox Block Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Lightbox Block Pro is a separate plugin. It adds:"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "All lightboxes saved under Lightbox → All Lightboxes (their shortcodes stop showing anything)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Plugin settings: Auto Lightbox, Image Protection and this setting"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "The WebP copies made for gallery images (the original images stay)"
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
+msgid "Zoom"
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
+msgid "Reset"
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
+msgid "Video"
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
+msgid "This item could not be shown."
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
+msgid "The content for this item was not found on the page."
+msgstr ""
+
+#: build/index.js:2
+msgid "Default"
+msgstr ""
+
+#: build/index.js:2
+msgid "Masonry"
+msgstr ""
+
+#: build/index.js:2
+msgid "General"
+msgstr ""
+
+#: build/index.js:2
+msgid "Popup"
+msgstr ""
+
+#: build/index.js:2
+msgid "Style"
+msgstr ""
+
+#: build/index.js:2
+msgid "Button"
+msgstr ""
+
+#: build/index.js:2
+msgid "Audio Player"
+msgstr ""
+
+#: build/index.js:2
+msgid "Video Player"
+msgstr ""
+
+#: build/index.js:2
+msgid "Content"
+msgstr ""
+
+#: build/index.js:2
+msgid "Image"
+msgstr ""
+
+#: build/index.js:2
+msgid "Audio"
+msgstr ""
+
+#: build/index.js:2
+msgid "Circle"
+msgstr ""
+
+#: build/index.js:2
+msgid "Full Width"
+msgstr ""
+
+#: build/index.js:2
+msgid "Pill"
+msgstr ""
+
+#: build/index.js:2
+msgid "Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Center"
+msgstr ""
+
+#: build/index.js:2
+msgid "Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fill"
+msgstr ""
+
+#: build/index.js:2
+msgid "Outline"
+msgstr ""
+
+#: build/index.js:2
+msgid "Thumbnail (150px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Medium (300px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Medium Large (768px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Large (1024px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Full Size"
+msgstr ""
+
+#: build/index.js:2
+msgid "None"
+msgstr ""
+
+#: build/index.js:2
+msgid "Color"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade In"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom In"
+msgstr ""
+
+#: build/index.js:2
+msgid "Slide Up"
+msgstr ""
+
+#: build/index.js:2
+msgid "Blur In"
+msgstr ""
+
+#: build/index.js:2
+msgid "Palette"
+msgstr ""
+
+#: build/index.js:2
+msgid "Custom"
+msgstr ""
+
+#: build/index.js:2
+msgid "Global Colors"
+msgstr ""
+
+#: build/index.js:2
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:2
+msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:2
+msgid "Color:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Normal"
+msgstr ""
+
+#: build/index.js:2
+msgid "Hover"
+msgstr ""
+
+#: build/index.js:2
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:2
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js:2
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js:2
+msgid "Double"
+msgstr ""
+
+#: build/index.js:2
+msgid "Groove"
+msgstr ""
+
+#: build/index.js:2
+msgid "Inset"
+msgstr ""
+
+#: build/index.js:2
+msgid "Outset"
+msgstr ""
+
+#: build/index.js:2
+msgid "Ridge"
+msgstr ""
+
+#: build/index.js:2
+msgid "All Sides"
+msgstr ""
+
+#: build/index.js:2
+msgid "Top"
+msgstr ""
+
+#: build/index.js:2
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:2
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Top Bottom"
+msgstr ""
+
+#: build/index.js:2
+msgid "Top Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/index.js:2
+msgid "Top Right Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Right Bottom"
+msgstr ""
+
+#: build/index.js:2
+msgid "Right Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Bottom Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Rose Pink"
+msgstr ""
+
+#: build/index.js:2
+msgid "Sky Blue"
+msgstr ""
+
+#: build/index.js:2
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/index.js:2
+msgid "Emerald Green"
+msgstr ""
+
+#: build/index.js:2
+msgid "Lavender Red"
+msgstr ""
+
+#: build/index.js:2
+msgid "Violet Purple"
+msgstr ""
+
+#: build/index.js:2
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:2
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:2
+msgid "Hidden"
+msgstr ""
+
+#: build/index.js:2
+msgid "Visible"
+msgstr ""
+
+#: build/index.js:2
+msgid "Scroll"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade Up"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade Down"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Flip Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Flip Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Flip Up"
+msgstr ""
+
+#: build/index.js:2
+msgid "Flip Down"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom Out"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Colors:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Background:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Background Color:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Help"
+msgstr ""
+
+#: build/index.js:2
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/index.js:2
+msgid "Other Plugins"
+msgstr ""
+
+#: build/index.js:2
+msgid "Select Icon:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Search & Select Icon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Icon Size:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Color Type:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Icon Color:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Duplicate"
+msgstr ""
+
+#: build/index.js:2
+msgid "Remove"
+msgstr ""
+
+#: build/index.js:2
+msgid "Item"
+msgstr ""
+
+#: build/index.js:2
+#, js-format
+msgid "%1$s %2$d:"
+msgstr ""
+
+#: build/index.js:2
+#, js-format
+msgid "Add New %s"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter URL"
+msgstr ""
+
+#: build/index.js:2
+msgid "Italic"
+msgstr ""
+
+#: build/index.js:2
+msgid "Oblique"
+msgstr ""
+
+#: build/index.js:2
+msgid "Capitalize"
+msgstr ""
+
+#: build/index.js:2
+msgid "Uppercase"
+msgstr ""
+
+#: build/index.js:2
+msgid "Lowercase"
+msgstr ""
+
+#: build/index.js:2
+msgid "Underline"
+msgstr ""
+
+#: build/index.js:2
+msgid "Overline"
+msgstr ""
+
+#: build/index.js:2
+msgid "Line Through"
+msgstr ""
+
+#: build/index.js:2
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/index.js:2
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/index.js:2
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/index.js:2
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/index.js:2
+msgid "Typography:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Weight:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js:2
+msgid "Load Google Font"
+msgstr ""
+
+#: build/index.js:2
+msgid "Font Size:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Font Style:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Text Transform:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Line Height:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Content Type"
+msgstr ""
+
+#: build/index.js:2
+msgid "PDF, iFrame and HTML items are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Thumbnail:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter Image URL"
+msgstr ""
+
+#: build/index.js:2
+msgid "Thumbnail Alt"
+msgstr ""
+
+#: build/index.js:2
+msgid "top"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter Image Alt Text"
+msgstr ""
+
+#: build/index.js:2
+msgid "Image:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Image Alt"
+msgstr ""
+
+#: build/index.js:2
+msgid "Popup Thumbnails show"
+msgstr ""
+
+#: build/index.js:2
+msgid "Audio:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter Audio URL"
+msgstr ""
+
+#: build/index.js:2
+msgid "Video:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter Video, YouTube or Vimeo URL"
+msgstr ""
+
+#: build/index.js:2
+msgid "Import Caption From Media"
+msgstr ""
+
+#: build/index.js:2
+msgid "Caption"
+msgstr ""
+
+#: build/index.js:2
+msgid "Upload Images"
+msgstr ""
+
+#: build/index.js:2
+msgid "Bottom Right"
+msgstr ""
+
+#: build/index.js:2
+#, js-format
+msgid "%s may also lazy-load gallery images. If thumbnails stay blank, add the class \"skip-lazy\" to its lazy-load exclusions, or turn off Lazy Load Images here."
+msgstr ""
+
+#: build/index.js:2
+#, js-format
+msgid "%s lazy load is also on. It skips gallery images automatically, so both work together."
+msgstr ""
+
+#: build/index.js:2
+msgid "This gallery uses its own settings."
+msgstr ""
+
+#: build/index.js:2
+msgid "Using global settings."
+msgstr ""
+
+#: build/index.js:2
+msgid "Reset to global"
+msgstr ""
+
+#: build/index.js:2
+msgid "Edit defaults"
+msgstr ""
+
+#: build/index.js:2
+msgid "Protect Images"
+msgstr ""
+
+#: build/index.js:2
+msgid "Stops casual saving of this gallery's images. Screenshots and browser developer tools still work."
+msgstr ""
+
+#: build/index.js:2
+msgid "No \"Save image\" menu on computers (right-click) or on phones and tablets (long-press)."
+msgstr ""
+
+#: build/index.js:2
+msgid "Gallery Type"
+msgstr ""
+
+#: build/index.js:2
+msgid "Delete Gallery Data"
+msgstr ""
+
+#: build/index.js:2
+msgid "Layout"
+msgstr ""
+
+#: build/index.js:2
+msgid "Showing the icon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Columns:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Column Gap:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Row Gap:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Slider layout, pagination, image aspect ratio and fit, and captions and overlay on the gallery are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "New to Lazy Load?"
+msgstr ""
+
+#: build/index.js:2
+msgid "Lazy Load Images"
+msgstr ""
+
+#: build/index.js:2
+msgid "Load images only when they scroll into view."
+msgstr ""
+
+#: build/index.js:2
+msgid "Load Distance (px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Start loading this many pixels before the image reaches the screen."
+msgstr ""
+
+#: build/index.js:2
+msgid "Load Delay (ms)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Wait this long after an image reaches the load distance before loading it. Skips images people scroll past quickly."
+msgstr ""
+
+#: build/index.js:2
+msgid "Max grid image size. Lightbox still opens the full image."
+msgstr ""
+
+#: build/index.js:2
+msgid "WebP"
+msgstr ""
+
+#: build/index.js:2
+msgid "WebP: grid images are converted to WebP (usually 25–40% smaller) in the background by your server; original files are kept. None: always the original JPG/PNG."
+msgstr ""
+
+#: build/index.js:2
+msgid "None (original)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Your server cannot create WebP images (GD/Imagick without WebP), so the original files will be used."
+msgstr ""
+
+#: build/index.js:2
+msgid "Which part of the image stays visible when it is cropped to the box."
+msgstr ""
+
+#: build/index.js:2
+msgid "Animation when an image appears."
+msgstr ""
+
+#: build/index.js:2
+msgid "Placeholder"
+msgstr ""
+
+#: build/index.js:2
+msgid "What fills the box before the image arrives."
+msgstr ""
+
+#: build/index.js:2
+msgid "Placeholder Color"
+msgstr ""
+
+#: build/index.js:2
+msgid "Spinner while the image loads."
+msgstr ""
+
+#: build/index.js:2
+msgid "Site-wide Lazy Load settings (control every gallery from one page), one-click WebP conversion of existing images, Blur placeholder (LQIP), Loading Icon Style (10 loaders + your own uploaded icon), Icon Size and Icon Color are available in the Premium version."
+msgstr ""
+
+#: build/index.js:2
+msgid "Text"
+msgstr ""
+
+#: build/index.js:2
+msgid "Options"
+msgstr ""
+
+#: build/index.js:2
+msgid "Mixed All Content"
+msgstr ""
+
+#: build/index.js:2
+msgid "Slideshow autostart and duration, mouse wheel and slide effect settings are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Top Bar"
+msgstr ""
+
+#: build/index.js:2
+msgid "Only the image gallery will work."
+msgstr ""
+
+#: build/index.js:2
+msgid "Middle "
+msgstr ""
+
+#: build/index.js:2
+msgid "Actual size, rotate and flip buttons, and hiding the counter or the full screen button, are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Right "
+msgstr ""
+
+#: build/index.js:2
+msgid "SlideShows"
+msgstr ""
+
+#: build/index.js:2
+msgid "Facebook and X share buttons, the Download button and thumbnail settings are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Player Controls"
+msgstr ""
+
+#: build/index.js:2
+msgid "Restart"
+msgstr ""
+
+#: build/index.js:2
+msgid "Play"
+msgstr ""
+
+#: build/index.js:2
+msgid "Rewind"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fast-forward"
+msgstr ""
+
+#: build/index.js:2
+msgid "Progress"
+msgstr ""
+
+#: build/index.js:2
+msgid "More player controls (mute, settings, download, current time, duration, PiP and AirPlay), hiding volume, full screen or the large play button, and more audio player designs are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Popup size is available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Gallery Item"
+msgstr ""
+
+#: build/index.js:2
+msgid "Border"
+msgstr ""
+
+#: build/index.js:2
+msgid "Border radius, hover effects, caption style, pagination style and player color are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Width"
+msgstr ""
+
+#: build/index.js:2
+msgid "Height"
+msgstr ""
+
+#: build/index.js:2
+msgid "Style:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Type"
+msgstr ""
+
+#: build/index.js:2
+msgid "Align:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Colors"
+msgstr ""
+
+#: build/index.js:2
+msgid "Hover Colors"
+msgstr ""
+
+#: build/index.js:2
+msgid "Padding"
+msgstr ""
+
+#: build/index.js:2
+msgid "Border Radius"
+msgstr ""
+
+#: build/index.js:2
+msgid "Space between icon & text"
+msgstr ""
+
+#: build/index.js:2
+msgid "Close Icon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Size:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Apply"
+msgstr ""
+
+#: build/index.js:2
+msgid "Select a lightbox type"
+msgstr ""
+
+#: build/index.js:2
+msgid "Open any media type in a beautiful lightbox"
 msgstr ""
 
 #: build/block.json
-#: lightbox-block/build/block.json
 msgctxt "block title"
 msgid "Lightbox Block"
 msgstr ""
 
 #: build/block.json
-#: lightbox-block/build/block.json
 msgctxt "block description"
 msgid "Lightbox block is an excellent choice for your WordPress Lightbox Block."
 msgstr ""
 
 #: build/block.json
-#: lightbox-block/build/block.json
 msgctxt "block keyword"
 msgid "block"
 msgstr ""
 
 #: build/block.json
-#: lightbox-block/build/block.json
 msgctxt "block keyword"
 msgid "lightbox"
 msgstr ""
 
 #: build/block.json
-#: lightbox-block/build/block.json
 msgctxt "block keyword"
 msgid "gutenberg-block"
 msgstr ""

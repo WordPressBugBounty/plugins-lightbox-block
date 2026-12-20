@@ -6,8 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * Each JPG/PNG size gets a sibling "photo-1024x683.jpg.webp"; originals are never changed.
  * Missing copies are queued from render.php and converted in the background by WP-Cron.
  */
-if ( ! class_exists( 'LBBWebP' ) ) {
-    class LBBWebP {
+if ( ! class_exists( 'BPLLB_WebP' ) ) {
+    class BPLLB_WebP {
 
         const QUEUE = 'lbb_webp_queue';
         const CRON = 'lbb_webp_convert';
@@ -18,97 +18,11 @@ if ( ! class_exists( 'LBBWebP' ) ) {
             add_action( self::CRON, [ __CLASS__, 'runQueue' ] );
             add_action( 'delete_attachment', [ __CLASS__, 'deleteCopies' ] );
             add_action( 'enqueue_block_editor_assets', [ $this, 'editorData' ] );
-            add_action( 'rest_api_init', [ $this, 'routes' ] );
         }
 
         // Block panel shows a warning when the server can't write WebP
         public function editorData() {
-            wp_add_inline_script( 'lbb-lightbox-editor-script', 'window.lbbWebpSupported = ' . wp_json_encode( self::supported() ) . ';', 'before' );
-        }
-
-        // Bulk conversion for the Pro settings page
-        public function routes() {
-            $permission = function () {
-                return current_user_can( 'manage_options' ) && function_exists( 'lbbIsPremium' ) && lbbIsPremium();
-            };
-            register_rest_route( 'lightbox-block/v1', '/webp', [
-                'methods'             => 'GET',
-                'callback'            => [ __CLASS__, 'status' ],
-                'permission_callback' => $permission,
-            ] );
-            register_rest_route( 'lightbox-block/v1', '/webp/convert', [
-                'methods'             => 'POST',
-                'callback'            => [ __CLASS__, 'convertBatch' ],
-                'permission_callback' => $permission,
-            ] );
-        }
-
-        // Media Library images used in any Lightbox block (posts, pages, the lbb shortcode type…)
-        public static function galleryIds() {
-            $cached = get_transient( 'lbb_webp_gallery_ids' );
-            if ( is_array( $cached ) ) {
-                return $cached;
-            }
-            global $wpdb;
-            $ids = [];
-            // No core API searches post_content across every post type; the result is cached in a transient above.
-            $posts = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE '%wp:lbb/lightbox%' AND post_type <> 'revision' AND post_status NOT IN ('trash', 'auto-draft')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-            $walk = function ( $blocks ) use ( &$walk, &$ids ) {
-                foreach ( $blocks as $block ) {
-                    if ( 'lbb/lightbox' === ( $block['blockName'] ?? '' ) ) {
-                        foreach ( (array) ( $block['attrs']['items'] ?? [] ) as $item ) {
-                            foreach ( [ $item['content'] ?? '', $item['thumbnail'] ?? '' ] as $url ) {
-                                $id = is_string( $url ) && '' !== $url ? attachment_url_to_postid( $url ) : 0;
-                                if ( $id ) {
-                                    $ids[] = $id;
-                                }
-                            }
-                        }
-                    }
-                    if ( ! empty( $block['innerBlocks'] ) ) {
-                        $walk( $block['innerBlocks'] );
-                    }
-                }
-            };
-            foreach ( $posts as $postId ) {
-                $walk( parse_blocks( get_post_field( 'post_content', $postId ) ) );
-            }
-            $ids = array_values( array_filter( array_unique( $ids ), function ( $id ) {
-                return in_array( get_post_mime_type( $id ), self::MIMES, true );
-            } ) );
-            set_transient( 'lbb_webp_gallery_ids', $ids, 5 * MINUTE_IN_SECONDS );
-
-            return $ids;
-        }
-
-        public static function status() {
-            $ids = self::galleryIds();
-            $converted = count( array_filter( $ids, [ __CLASS__, 'isConverted' ] ) );
-
-            return [
-                'supported' => self::supported(),
-                'editor'    => self::supported() ? str_replace( 'WP_Image_Editor_', '', (string) _wp_image_editor_choose( [ 'mime_type' => 'image/webp' ] ) ) : '',
-                'total'     => count( $ids ),
-                'converted' => $converted,
-            ];
-        }
-
-        // Converts gallery images for up to ~15s per request; the page keeps calling until all are done
-        public static function convertBatch() {
-            if ( ! self::supported() ) {
-                return new WP_Error( 'lbb_webp_unsupported', __( 'This server cannot create WebP images.', 'lightbox-block' ), [ 'status' => 400 ] );
-            }
-            $start = microtime( true );
-            foreach ( self::galleryIds() as $id ) {
-                if ( microtime( true ) - $start > 15 ) {
-                    break;
-                }
-                if ( ! self::isConverted( $id ) ) {
-                    self::convert( $id );
-                }
-            }
-
-            return self::status();
+            wp_add_inline_script( 'lbb-lightbox-editor-script', 'window.bpllbWebpSupported = ' . wp_json_encode( self::supported() ) . ';', 'before' );
         }
 
         public static function supported() {
@@ -117,9 +31,7 @@ if ( ! class_exists( 'LBBWebP' ) ) {
 
         public static function quality() {
             // WebP 75 looks about like WordPress' JPEG 82 at ~30% less weight
-            $quality = class_exists( 'LBBLazyLoadSettings' ) ? ( LBBLazyLoadSettings::get()['webpQuality'] ?? 75 ) : 75;
-
-            return min( 100, max( 40, (int) $quality ) );
+            return 75;
         }
 
         // Absolute paths of the attachment's original + every generated size (JPG/PNG only)
@@ -233,5 +145,5 @@ if ( ! class_exists( 'LBBWebP' ) ) {
             }
         }
     }
-    new LBBWebP();
+    new BPLLB_WebP();
 }

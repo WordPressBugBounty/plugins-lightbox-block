@@ -1,11 +1,27 @@
-function bsbHandleShortcode(id) {
-    var input = document.querySelector('#bsbFrontShortcode-' + id + ' input');
-    var tooltip = document.querySelector('#bsbFrontShortcode-' + id + ' .tooltip');
-    input.select();
-    input.setSelectionRange(0, 30);
-    document.execCommand('copy');
-    tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'slider');
-    setTimeout(() => {
-        tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'slider');
-    }, 1500);
-}
+// Lightbox list table: clicking a shortcode copies it (inc/custom-shortcode.php prints the field)
+(function () {
+    document.addEventListener('click', function (e) {
+        var input = e.target.closest && e.target.closest('.lightboxBlockShortcode input');
+        if (!input) {
+            return;
+        }
+        var box = input.parentNode;
+        var tooltip = box.querySelector('.tooltip');
+        var label = tooltip.textContent;
+
+        input.select();
+        var done = function () {
+            tooltip.textContent = box.getAttribute('data-copied');
+            setTimeout(function () {
+                tooltip.textContent = label;
+            }, 1500);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(input.value).then(done, function () {
+                document.execCommand('copy') && done();
+            });
+        } else if (document.execCommand('copy')) {
+            done();
+        }
+    });
+})();

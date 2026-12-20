@@ -5,8 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * Detects other lazy-load plugins, so the editor and the Lazy Load page can warn about them.
  * Our gallery images carry `skip-lazy` + `data-no-lazy`; `honors` says whether the plugin is known to skip them.
  */
-if ( ! class_exists( 'LBBLazyConflicts' ) ) {
-    class LBBLazyConflicts {
+if ( ! class_exists( 'BPLLB_Lazy_Conflicts' ) ) {
+    class BPLLB_Lazy_Conflicts {
 
         public function __construct() {
             add_action( 'enqueue_block_editor_assets', [ $this, 'editorData' ] );
@@ -59,8 +59,8 @@ if ( ! class_exists( 'LBBLazyConflicts' ) ) {
         }
 
         public function editorData() {
-            wp_add_inline_script( 'lbb-lightbox-editor-script', 'window.lbbLazyConflicts = ' . wp_json_encode( self::detect() ) . ';', 'before' );
+            wp_add_inline_script( 'lbb-lightbox-editor-script', 'window.bpllbLazyConflicts = ' . wp_json_encode( self::detect() ) . ';', 'before' );
         }
     }
-    new LBBLazyConflicts();
+    new BPLLB_Lazy_Conflicts();
 }
